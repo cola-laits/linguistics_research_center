@@ -11,12 +11,12 @@ variables:
       from_secret: prod_kubernetes_token
   - &test_when_condition
     when:
-      branch: master
-      event: push
+      branch: main
+      event: [push, manual]
   - &prod_when_condition
     when:
-      event: tag
-      ref: refs/tags/release-*
+      branch: release
+      event: [push, manual, cron]
 
 steps:
 
